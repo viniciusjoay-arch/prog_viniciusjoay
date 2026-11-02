@@ -9,48 +9,68 @@ Os exercicios do Bloco 3 devolvem DOIS valores: o resultado e a contagem.
 # ---------- Bloco 1: listas e percurso ----------
 
 def conta_negativos(lista):
-    contador=0
-    for n in lista  if(lista[n]<0):
-        contador = contador + 1
-    return contador
+    """Quantos numeros da lista sao menores que zero."""
+    # [prof] Esta funcao travava o ARQUIVO INTEIRO (SyntaxError), por isso a
+    # lista toda zerou. "for n in lista if (...)" nao existe: for e if sao dois
+    # comandos separados. E lista[n] usa o valor como indice, o certo e testar o
+    # proprio elemento. O caminho: for n in lista: e, DENTRO do for, if n < 0.
+    # Nao avaliei esta questao. Seu codigo original estava assim:
+    #     contador=0
+    #     for n in lista  if(lista[n]<0):
+    #         contador = contador + 1
+    #     return contador
+    pass
 
 
 def media(lista):
-   resultado=0
-   for n in lista:
-        resultado> resultador + n
-        resultado=resultado / len(lista)
-
-    return resultado
+    """Media dos numeros. Lista vazia devolve 0."""
+    # [prof] Travava o arquivo. "resultado> resultador + n" nao soma (o > e
+    # comparacao, nao atribuicao) e "resultador" nem existe. Alem disso voce
+    # dividia por len() a cada volta do for. O certo: somar tudo no for e dividir
+    # UMA vez, no fim, tratando antes a lista vazia. Nao avaliei. Original:
+    #     resultado=0
+    #     for n in lista:
+    #         resultado> resultador + n
+    #         resultado=resultado / len(lista)
+    #     return resultado
+    pass
     
 
 
 def sem_o_maior(lista):
-        if not lista:
-        return []
-
-        maior = max(lista)
-        nova = []
-        ja_tirou = False
-
-        for n in lista:
-            if n == maior and not ja_tirou:
-                ja_tirou = True
-            else:
-                nova.append(n)
-        return nova
+    """Lista NOVA sem o maior valor. Se o maior repete, tira so o primeiro."""
+    # [prof] Sua LOGICA aqui estava CORRETA; o que travou foi a indentacao
+    # (o corpo ficou deslocado e o "return []" do if nao estava recuado).
+    # Como o arquivo nao rodou, o automatico nao pontuou. Professor: considerar
+    # credito manual, a logica estava certa. Original:
+    #     if not lista:
+    #         return []
+    #     maior = max(lista)
+    #     nova = []
+    #     ja_tirou = False
+    #     for n in lista:
+    #         if n == maior and not ja_tirou:
+    #             ja_tirou = True
+    #         else:
+    #             nova.append(n)
+    #     return nova
+    pass
     
 
 
 def acumulada(lista):
-    resultado = []
-    soma = 0
-
-        for numero in lista:
-            soma += numero
-                resultado.append(soma)
-
-        return resultado
+    """Lista NOVA onde cada posicao e a soma de tudo ate ali.
+    acumulada([1, 2, 3]) -> [1, 3, 6]"""
+    # [prof] A ideia estava certa (soma correndo + append), mas a indentacao do
+    # for e do append estava quebrada e travou o arquivo. Professor: dava credito
+    # parcial pela logica. Original:
+    #     resultado = []
+    #     soma = 0
+    #     for numero in lista:
+    #         soma += numero
+    #         resultado.append(soma)
+    #     return resultado
+    pass
 
 
 def achata(lista_de_listas):
