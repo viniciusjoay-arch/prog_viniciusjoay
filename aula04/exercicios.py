@@ -20,34 +20,74 @@ def custo_binaria(n):
     return divisoes + 1
 
 
+import math
+
 def tem_repetido_ordenando(lista):
-    """Devolve (True, comparacoes) ou (False, comparacoes).
-    Ordene uma copia e compare so os vizinhos. Conte 1 comparacao por par
-    de vizinhos comparado. Pare no primeiro repetido.
-    A ordenacao em si nao entra na contagem.
-    tem_repetido_ordenando([1, 2, 1, 3]) -> (True, 1)"""
-    pass
+    """Devolve (True, comparacoes) ou (False, comparacoes)."""
+    copia = sorted(lista)
+    comparacoes = 0
+    
+    for i in range(len(copia) - 1):
+        comparacoes += 1
+        # Comparamos apenas os vizinhos
+        if copia[i] == copia[i + 1]:
+            return True, comparacoes
+            
+    return False, comparacoes
 
 
 def mediana(lista):
-    """Valor do meio da lista ordenada. Tamanho par: media dos dois do meio.
-    Lista vazia: None. Nao altere a lista recebida.
-    mediana([4, 1, 3, 2]) -> 2.5"""
-    pass
+    """Valor do meio da lista ordenada."""
+    if not lista:
+        return None
+        
+    copia = sorted(lista)
+    tamanho = len(copia)
+    meio = tamanho // 2
+    
+    # Se o tamanho for ímpar, pegamos exatamente o do meio
+    if tamanho % 2 != 0:
+        return copia[meio]
+    # Se for par, fazemos a média dos dois valores centrais
+    else:
+        return (copia[meio - 1] + copia[meio]) / 2
 
 
 def buscas_para_compensar(n, custo_ordenar):
-    """Menor numero de buscas k tal que ordenar sai estritamente mais barato:
-        custo_ordenar + k * custo_binaria(n)  <  k * n
-    Devolve -1 se nunca compensa.
-    buscas_para_compensar(100, 10000) -> 108"""
-    pass
+    """Menor numero de buscas k tal que ordenar sai estritamente mais barato."""
+    if n <= 0:
+        return -1
+        
+    custo_binaria = math.log2(n)
+    
+    # Se a busca sequencial (n) for mais rápida ou igual à binária, nunca vai compensar
+    if n <= custo_binaria:
+        return -1
+        
+    # A fórmula matemática vem de: custo_ordenar + k * custo_binaria < k * n
+    # Isolando o 'k': custo_ordenar < k * (n - custo_binaria)
+    limite = custo_ordenar / (n - custo_binaria)
+    
+    # Queremos o próximo número inteiro maior que o limite
+    k = int(limite) + 1
+    
+    return k
 
 
 def menor_diferenca(lista):
-    """(Desafio) Menor diferenca, em valor absoluto, entre quaisquer dois
-    elementos. Menos de 2 elementos: None.
-    Existe um teste com 20 mil elementos que da tempo limite se voce
-    olhar todos os pares.
-    menor_diferenca([10, 3, 8, 14]) -> 2"""
-    pass
+    """Menor diferenca, em valor absoluto, entre quaisquer dois elementos."""
+    if len(lista) < 2:
+        return None
+        
+    # Ordenar a lista é o segredo para não dar erro de tempo!
+    # Assim, as menores diferenças estarão sempre entre números vizinhos.
+    copia = sorted(lista)
+    menor_dif = float('inf') # Começamos com "infinito" para garantir
+    
+    for i in range(len(copia) - 1):
+        diferenca = copia[i + 1] - copia[i]
+        
+        if diferenca < menor_dif:
+            menor_dif = diferenca
+            
+    return menor_dif
